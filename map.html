@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Weather Map</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+</head>
+<body>
+    <div class="navbar">
+        <div class="navtopic">
+            <h2 class="navWeather">Weather</h2>
+        </div>
+    </div>
+  <div id="map"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="config.js"></script>
+  <script >
+    // Set up the map
+const map = L.map('map').setView([30, 70], 4); // Centered on South-Central Asia
+
+// Add base layer
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 19,
+}).addTo(map);
+
+// OpenWeatherMap tile layers
+const baseUrl = `https://tile.openweathermap.org/map`;
+const key = OPENWEATHERMAP_API_KEY;
+if (typeof OPENWEATHERMAP_API_KEY === 'undefined') {
+  alert("API key not loaded. Did you forget to create config.js?");
+}
+
+
+// Layer options
+const layers = {
+  Clouds: L.tileLayer(`${baseUrl}/clouds_new/{z}/{x}/{y}.png?appid=${key}`, { opacity: 0.6 }),
+  Temperature: L.tileLayer(`${baseUrl}/temp_new/{z}/{x}/{y}.png?appid=${key}`, { opacity: 0.6 }),
+  Wind: L.tileLayer(`${baseUrl}/wind_new/{z}/{x}/{y}.png?appid=${key}`, { opacity: 0.6 }),
+  Pressure: L.tileLayer(`${baseUrl}/pressure_new/{z}/{x}/{y}.png?appid=${key}`, { opacity: 0.6 }),
+  Precipitation: L.tileLayer(`${baseUrl}/precipitation_new/{z}/{x}/{y}.png?appid=${key}`, { opacity: 0.6 }),
+};
+
+// Add default layer
+layers.Clouds.addTo(map);
+
+// Add layer control
+L.control.layers(null, layers, { collapsed: false }).addTo(map);
+
+// Dummy cities with sample temperatures (you can fetch from OpenWeather API instead)
+const cities = [
+   { name: 'Kabul', coords: [34.5155, 69.1952] },                // Afghanistan :contentReference[oaicite:0]{index=0}
+  { name: 'Tirana', coords: [41.3317, 19.8172] },                // Albania :contentReference[oaicite:1]{index=1}
+  { name: 'Algiers', coords: [36.7525, 3.0419] },                // Algeria :contentReference[oaicite:2]{index=2}
+  { name: 'Andorra la Vella', coords: [42.5075, 1.5211] },       // Andorra :contentReference[oaicite:3]{index=3}
+  { name: 'Luanda', coords: [-8.8368, 13.2343] },                // Angola :contentReference[oaicite:4]{index=4}
+  { name: "Saint John's", coords: [17.1172, -61.8457] },        // Antigua & Barbuda :contentReference[oaicite:5]{index=5}
+  { name: 'Buenos Aires', coords: [-34.6118, -58.3816] },       // Argentina :contentReference[oaicite:6]{index=6}
+  { name: 'Yerevan', coords: [40.1792, 44.5146] },               // Armenia :contentReference[oaicite:7]{index=7}
+  { name: 'Canberra', coords: [-35.2809, 149.1300] },            // Australia :contentReference[oaicite:8]{index=8}
+  { name: 'Vienna', coords: [48.2082, 16.3738] },                // Austria :contentReference[oaicite:9]{index=9}
+  { name: 'Baku', coords: [40.3777, 49.8920] },                  // Azerbaijan :contentReference[oaicite:10]{index=10}
+  { name: 'Nassau', coords: [25.0343, -77.3963] },               // Bahamas :contentReference[oaicite:11]{index=11}
+  { name: 'Manama', coords: [26.2235, 50.5876] },                // Bahrain :contentReference[oaicite:12]{index=12}
+  { name: 'Dhaka', coords: [23.8103, 90.4125] },                 // Bangladesh :contentReference[oaicite:13]{index=13}
+  { name: 'Bridgetown', coords: [13.0970, -59.6167] },           // Barbados :contentReference[oaicite:14]{index=14}
+  { name: 'Minsk', coords: [53.9045, 27.5615] },                  // Belarus :contentReference[oaicite:15]{index=15}
+  { name: 'Brussels', coords: [50.8503, 4.3517] },                // Belgium :contentReference[oaicite:16]{index=16}
+  { name: 'Belmopan', coords: [17.25, -88.7669] },                // Belize :contentReference[oaicite:17]{index=17}
+  { name: 'Porto‑Novo', coords: [6.4969, 2.6036] },                // Benin :contentReference[oaicite:18]{index=18}
+  { name: 'Thimphu', coords: [27.4712, 89.6419] },                 // Bhutan :contentReference[oaicite:19]{index=19}
+  { name: 'Sucre', coords: [-19.0333, -65.2627] },                 // Bolivia (constitutional) :contentReference[oaicite:20]{index=20}
+  { name: 'Sarajevo', coords: [43.8486, 18.4131] },                // Bosnia & Herzegovina :contentReference[oaicite:21]{index=21}
+  { name: 'Gaborone', coords: [-24.6282, 25.9231] },               // Botswana :contentReference[oaicite:22]{index=22}
+  { name: 'Brasília', coords: [-15.7942, -47.8822] },              // Brazil :contentReference[oaicite:23]{index=23}
+  { name: 'Bandar Seri Begawan', coords: [4.9031, 114.9398] },     // Brunei :contentReference[oaicite:24]{index=24}
+  { name: 'Sofia', coords: [42.6977, 23.3219] },                    // Bulgaria :contentReference[oaicite:25]{index=25}
+  { name: 'Ouagadougou', coords: [12.3714, -1.5197] },              // Burkina Faso :contentReference[oaicite:26]{index=26}
+  { name: 'Gitega', coords: [-3.4264, 29.9308] },                  // Burundi :contentReference[oaicite:27]{index=27}
+  { name: 'Phnom Penh', coords: [11.5564, 104.9282] },             // Cambodia :contentReference[oaicite:28]{index=28}
+  { name: 'Yaoundé', coords: [3.8480, 11.5021] },                   // Cameroon :contentReference[oaicite:29]{index=29}
+  { name: 'Ottawa', coords: [45.4215, -75.6972] },                  // Canada :contentReference[oaicite:30]{index=30}
+  { name: 'Bangui', coords: [4.3947, 18.5582] },                    // Central African Republic :contentReference[oaicite:31]{index=31}
+  { name: "N'Djamena", coords: [12.1348, 15.0557] },                 // Chad :contentReference[oaicite:32]{index=32}
+  { name: 'Santiago', coords: [-33.4489, -70.6693] },                // Chile :contentReference[oaicite:33]{index=33}
+  { name: 'Beijing', coords: [39.9042, 116.4074] },                  // China :contentReference[oaicite:34]{index=34}
+  { name: 'Bogotá', coords: [4.7110, -74.0721] },                    // Colombia :contentReference[oaicite:35]{index=35}
+  { name: 'Moroni', coords: [-11.7022, 43.2551] },                   // Comoros :contentReference[oaicite:36]{index=36}
+  { name: 'Brazzaville', coords: [-4.2634, 15.2832] },               // Congo (Republic) :contentReference[oaicite:37]{index=37}
+  { name: 'Kinshasa', coords: [-4.4419, 15.2663] },                   // DR Congo :contentReference[oaicite:38]{index=38}
+  { name: 'San José', coords: [9.9281, -84.0907] },                   // Costa Rica :contentReference[oaicite:39]{index=39}
+  { name: 'Zagreb', coords: [45.8150, 15.9785] },                     // Croatia :contentReference[oaicite:40]{index=40}
+  { name: 'Havana', coords: [23.1136, -82.3666] },                    // Cuba :contentReference[oaicite:41]{index=41}
+  { name: 'Nicosia', coords: [35.1856, 33.3823] },                    // Cyprus :contentReference[oaicite:42]{index=42}
+  { name: 'Prague', coords: [50.0755, 14.4378] },                     // Czech Republic :contentReference[oaicite:43]{index=43}
+  { name: 'Copenhagen', coords: [55.6761, 12.5683] },                 // Denmark :contentReference[oaicite:44]{index=44}
+  { name: 'Djibouti', coords: [11.6008, 43.1450] },                    // Djibouti :contentReference[oaicite:45]{index=45}
+  { name: 'Roseau', coords: [15.3017, -61.3881] },                     // Dominica :contentReference[oaicite:46]{index=46}
+  { name: 'Santo Domingo', coords: [18.4719, -69.8923] },              // Dominican Republic :contentReference[oaicite:47]{index=47}
+  { name: 'Quito', coords: [-0.1807, -78.4678] },                       // Ecuador :contentReference[oaicite:48]{index=48}
+  { name: 'Cairo', coords: [30.0444, 31.2357] },                        // Egypt :contentReference[oaicite:49]{index=49}
+  { name: 'San Salvador', coords: [13.6929, -89.1906] },                // El Salvador :contentReference[oaicite:50]{index=50}
+  { name: 'Malabo', coords: [3.7504, 8.7817] },                          // Equatorial Guinea :contentReference[oaicite:51]{index=51}
+  { name: 'Asmara', coords: [15.3229, 38.9251] },                        // Eritrea :contentReference[oaicite:52]{index=52}
+  { name: 'Tallinn', coords: [59.4370, 24.7535] },                       // Estonia :contentReference[oaicite:53]{index=53}
+  { name: 'Addis Ababa', coords: [9.0249, 38.7469] },                    // Ethiopia :contentReference[oaicite:54]{index=54}
+  { name: 'Suva', coords: [-18.1248, 178.4419] },                        // Fiji :contentReference[oaicite:55]{index=55}
+  { name: 'Helsinki', coords: [60.1695, 24.9355] },                      // Finland :contentReference[oaicite:56]{index=56}
+  { name: 'Paris', coords: [48.8566, 2.3522] },                           // France :contentReference[oaicite:57]{index=57}
+  { name: 'Libreville', coords: [0.4162, 9.4673] },                       // Gabon :contentReference[oaicite:58]{index=58}
+  { name: 'Banjul', coords: [13.4549, -16.5790] },                        // Gambia :contentReference[oaicite:59]{index=59}
+  { name: 'Tbilisi', coords: [41.7151, 44.7930] },                         // Georgia :contentReference[oaicite:60]{index=60}
+  { name: 'Accra', coords: [5.6037, -0.1870] },                            // Ghana :contentReference[oaicite:61]{index=61}
+  { name: 'Athens', coords: [37.9838, 23.7275] },                          // Greece :contentReference[oaicite:62]{index=62}
+  { name: 'Saint George’s', coords: [12.0561, -61.7488] },                 // Grenada :contentReference[oaicite:63]{index=63}
+  { name: 'Guatemala City', coords: [14.6349, -90.5069] },                 // Guatemala :contentReference[oaicite:64]{index=64}
+  { name: 'Conakry', coords: [9.6412, -13.5783] },                          // Guinea :contentReference[oaicite:65]{index=65}
+  { name: 'Bissau', coords: [11.8636, -15.5984] },                          // Guinea‑Bissau :contentReference[oaicite:66]{index=66}
+  { name: 'Georgetown', coords: [6.8013, -58.1551] },                       // Guyana :contentReference[oaicite:67]{index=67}
+  { name: 'Port-au-Prince', coords: [18.5393, -72.3364] },                  // Haiti :contentReference[oaicite:68]{index=68}
+  { name: 'Tegucigalpa', coords: [14.0723, -87.1921] },                      // Honduras :contentReference[oaicite:69]{index=69}
+  { name: 'Budapest', coords: [47.4979, 19.0402] },                          // Hungary :contentReference[oaicite:70]{index=70}
+  { name: 'Reykjavik', coords: [64.1466, -21.9426] },                        // Iceland :contentReference[oaicite:71]{index=71}
+  { name: 'New Delhi', coords: [28.6139, 77.2090] },                         // India :contentReference[oaicite:72]{index=72}
+  { name: 'Jakarta', coords: [-6.2088, 106.8456] },                          // Indonesia :contentReference[oaicite:73]{index=73}
+  { name: 'Tehran', coords: [35.6892, 51.3890] },                             // Iran :contentReference[oaicite:74]{index=74}
+  { name: 'Baghdad', coords: [33.3128, 44.3615] },                            // Iraq :contentReference[oaicite:75]{index=75}
+  { name: 'Dublin', coords: [53.3498, -6.2603] },                             // Ireland :contentReference[oaicite:76]{index=76}
+  { name: 'Jerusalem', coords: [31.7683, 35.2137] },                          // Israel :contentReference[oaicite:77]{index=77}
+  { name: 'Rome', coords: [41.9028, 12.4964] },                               // Italy :contentReference[oaicite:78]{index=78}
+  { name: 'Kingston', coords: [18.0179, -76.8099] },                          // Jamaica :contentReference[oaicite:79]{index=79}
+  { name: 'Tokyo', coords: [35.6762, 139.7690] },                              // Japan :contentReference[oaicite:80]{index=80}
+  { name: 'Amman', coords: [31.9539, 35.9106] },                               // Jordan :contentReference[oaicite:81]{index=81}
+  { name: 'Astana', coords: [51.1694, 71.4491] },                              // Kazakhstan :contentReference[oaicite:82]{index=82}
+  { name: 'Nairobi', coords: [-1.2921, 36.8219] },                             // Kenya :contentReference[oaicite:83]{index=83}
+  { name: 'Tarawa', coords: [1.4518, 173.0320] },                              // Kiribati :contentReference[oaicite:84]{index=84}
+  { name: 'Kuwait City', coords: [29.3759, 47.9774] },                         // Kuwait :contentReference[oaicite:85]{index=85}
+  { name: 'Bishkek', coords: [42.8746, 74.6122] },                             // Kyrgyzstan :contentReference[oaicite:86]{index=86}
+  { name: 'Vientiane', coords: [17.9757, 102.6331] },                           // Laos :contentReference[oaicite:87]{index=87}
+  { name: 'Riga', coords: [56.9496, 24.1052] },                                // Latvia :contentReference[oaicite:88]{index=88}
+  { name: 'Beirut', coords: [33.8938, 35.5018] },                              // Lebanon :contentReference[oaicite:89]{index=89}
+  { name: 'Maseru', coords: [-29.3101, 27.4869] },                             // Lesotho :contentReference[oaicite:90]{index=90}
+  { name: 'Monrovia', coords: [6.3005, -10.7969] },                             // Liberia :contentReference[oaicite:91]{index=91}
+  { name: 'Tripoli', coords: [32.8872, 13.1913] },                              // Libya :contentReference[oaicite:92]{index=92}
+  { name: 'Vaduz', coords: [47.1410, 9.5209] },                                // Liechtenstein :contentReference[oaicite:93]{index=93}
+  { name: 'Vilnius', coords: [54.6872, 25.2797] },                              // Lithuania :contentReference[oaicite:94]{index=94}
+  { name: 'Luxembourg', coords: [49.6116, 6.1319] },                            // Luxembourg :contentReference[oaicite:95]{index=95}
+  { name: 'Antananarivo', coords: [-18.8792, 47.5079] },                        // Madagascar :contentReference[oaicite:96]{index=96}
+  { name: 'Lilongwe', coords: [-13.9626, 33.7741] },                             // Malawi :contentReference[oaicite:97]{index=97}
+  { name: 'Kuala Lumpur', coords: [3.1390, 101.6869] },                         // Malaysia :contentReference[oaicite:98]{index=98}
+  { name: 'Malé', coords: [4.1742, 73.5109] },                                  // Maldives :contentReference[oaicite:99]{index=99}
+  { name: 'Bamako', coords: [12.6392, -8.0029] },                                // Mali (approx) :contentReference[oaicite:100]{index=100}
+  { name: 'Valletta', coords: [35.9042, 14.5189] },                             // Malta :contentReference[oaicite:101]{index=101}
+  { name: 'Majuro', coords: [7.0897, 171.3800] },                                // Marshall Islands :contentReference[oaicite:102]{index=102}
+  { name: 'Nouakchott', coords: [18.0735, -15.9582] },                           // Mauritania :contentReference[oaicite:103]{index=103}
+  { name: 'Port Louis', coords: [-20.1669, 57.5033] },                           // Mauritius :contentReference[oaicite:104]{index=104}
+  { name: 'Mexico City', coords: [19.4326, -99.1332] },                          // Mexico :contentReference[oaicite:105]{index=105}
+  { name: 'Palikir', coords: [6.9167, 158.1500] },                               // Micronesia :contentReference[oaicite:106]{index=106}
+  { name: 'Chisinau', coords: [47.0105, 28.8638] },                              // Moldova :contentReference[oaicite:107]{index=107}
+  { name: 'Monaco', coords: [43.7325, 7.4189] },                                 // Monaco :contentReference[oaicite:108]{index=108}
+  { name: 'Ulaanbaatar', coords: [47.9138, 106.9220] },                           // Mongolia :contentReference[oaicite:109]{index=109}
+  { name: 'Podgorica', coords: [42.4602, 19.2595] },                              // Montenegro :contentReference[oaicite:110]{index=110}
+  { name: 'Rabat', coords: [34.0133, -6.8326] },                                 // Morocco :contentReference[oaicite:111]{index=111}
+  { name: 'Maputo', coords: [-25.9692, 32.5732] },                                // Mozambique :contentReference[oaicite:112]{index=112}
+  { name: 'Naypyidaw', coords: [19.7540, 96.1345] },                              // Myanmar :contentReference[oaicite:113]{index=113}
+  { name: 'Windhoek', coords: [-22.5609, 17.0658] },                              // Namibia :contentReference[oaicite:114]{index=114}
+  { name: 'Yaren', coords: [-0.5438, 166.9214] },                                 // Nauru (de facto) :contentReference[oaicite:115]{index=115}
+  { name: 'Kathmandu', coords: [27.7058, 85.3157] },                              // Nepal :contentReference[oaicite:116]{index=116}
+  { name: 'Amsterdam', coords: [52.3738, 4.8910] },                               // Netherlands :contentReference[oaicite:117]{index=117}
+  { name: 'Wellington', coords: [-41.2865, 174.7762] },                            // New Zealand :contentReference[oaicite:118]{index=118}
+];
+
+
+// Add city markers
+cities.forEach(city => {
+  const marker = L.marker(city.coords).addTo(map);
+  marker.bindPopup(`<b>${city.name}</b><br>${city.temp} °C`);
+});
+  </script>
+</body>
+</html>

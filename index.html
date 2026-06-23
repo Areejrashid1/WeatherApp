@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="website icon" type="png"
+    href="weather-icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/boxicons/2.1.0/css/animations.min.css" integrity="sha512-GKHaATMc7acW6/GDGVyBhKV3rST+5rMjokVip0uTikmZHhdqFWC7fGBaq6+lf+DOS5BIO8eK6NcyBYUBCHUBXA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css">
+    </head>
+<body>
+    <div class="navbar">
+        <div class="navtopic">
+            <h2 class="navWeather">Weather</h2>
+        </div>
+        <div class="weather-input">
+            <input type="text" name="city"; id="city-Input" placeholder="Enter city name">
+            <button type="button" id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+            <button type="button" id="currentLocation"><i class="fa-solid fa-bullseye"></i> Current Location</button>
+<a href="map.html">
+  <i class="fa-solid fa-map-pin" id="mapicon"></i>
+</a>
+        </div>
+    </div>
+
+    <!-- main body -->
+     <div class="weather_data">
+        <div class="weather-left">
+            <div class="card">
+                <div class="current-weather">
+                    <div class="details">
+                        <p>Now</p>
+                        <h2>____&deg; C</h2>
+                        <p>______</p>
+                    </div>
+                    <div class="weather-icons">
+                        <img src="https://openweathermap.org/img/wn/04d@2x.png" alt="">
+                    </div>
+                </div>
+                <hr>
+                <div class="card-footer">
+                    <p><i class="fa-solid fa-calendar-days"></i> _________</p>
+                    <p><i class="fa-solid fa-location-dot"></i> _________</p>
+                </div>
+            </div>
+            <div class="card">
+                <h2>5 days Forecast</h2>
+                <div class="day-forecast">
+                    <div class="forecast-item">
+                        <div class="icon-wrapper">
+                            <img src="https://openweathermap.org/img/wn/02d.png" alt="">
+                            <span>___&deg;C</span>
+                        </div>
+                        <p>_____</p>
+                        <p>_____</p>
+                    </div>
+                    <div class="forecast-item">
+                        <div class="icon-wrapper">
+                            <img src="https://openweathermap.org/img/wn/02d.png" alt="">
+                            <span>___&deg;C</span>
+                        </div>
+                        <p>_____</p>
+                        <p>_____</p>
+                    </div>
+                    <div class="forecast-item">
+                        <div class="icon-wrapper">
+                            <img src="https://openweathermap.org/img/wn/02d.png" alt="">
+                            <span>___&deg;C</span>
+                        </div>
+                        <p>_____</p>
+                        <p>_____</p>
+                    </div>
+                    <div class="forecast-item">
+                        <div class="icon-wrapper">
+                            <img src="https://openweathermap.org/img/wn/02d.png" alt="">
+                            <span>___&deg;C</span>
+                        </div>
+                        <p>_____</p>
+                        <p>_____</p>
+                    </div>
+                    <div class="forecast-item">
+                        <div class="icon-wrapper">
+                            <img src="https://openweathermap.org/img/wn/02d.png" alt="">
+                            <span>___&deg;C</span>
+                        </div>
+                        <p>_____</p>
+                        <p>_____</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="weather-right">
+                <h2>Today's Highlight</h2>
+                <div class="highlights">
+                <div class="card">
+                    <div class="card-head">
+                        <p>Air Quality Index</p>
+                        <p class="air-index aqi-1">Good</p>
+                    </div>
+                       <div class="air-indices">
+                    <i class="fa-solid fa-wind"></i>
+                    <div class="item">
+                        <p>PM2.5</p>
+                        <h2>____</h2>
+                    </div>
+                     <div class="item">
+                        <p>PM10</p>
+                        <h2>____</h2>
+                    </div>
+                     <div class="item">
+                        <p>SO2</p>
+                        <h2>____</h2>
+                    </div>
+                     <div class="item">
+                        <p>CO</p>
+                        <h2>____</h2>
+                    </div>
+                     <div class="item">
+                        <p>NO</p>
+                        <h2>____</h2>
+                    </div>
+                    <div class="item">
+                        <p>NO2</p>
+                        <h2>____</h2>
+                    </div>
+                    <div class="item">
+                        <p>NH3</p>
+                        <h2>____</h2>
+                    </div>
+                    <div class="item">
+                        <p>O3</p>
+                        <h2>____</h2>
+                    </div>
+                </div>
+                </div>
+                <div class="card" id="sunrise">
+  <div class="card-head">
+    <p>Sunrise & Sunset</p>
+  </div>
+
+  <div class="sunrise-sunset">
+    <div class="item">
+      <div class="icon">
+        <img src="sunrise.png" alt="">
+      </div>
+      <div>
+        <p>Sunrise</p>
+        <h2>_____</h2>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="icon">
+        <img src="sunset.png" alt="">
+      </div>
+      <div>
+        <p>Sunset</p>
+        <h2>_____</h2>
+      </div>
+    </div>
+  </div>
+</div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <p>Humidity</p>
+                    </div>
+                    <div class="card-item">
+                            <i class="fa-solid fa-droplet"></i>
+                            <h2 id="humdityval">______%</h2>
+                    </div>
+                </div> 
+                <!-- presssure -->
+                 <div class="card">
+                    <div class="card-head">
+                        <p>Pressure</p>
+                    </div>
+                    <div class="card-item">
+                            <i class="fa-regular fa-compass"></i>
+                            <h2 id="pressureval">______ hPa</h2>
+                    </div>
+                </div> 
+                <!-- visibility -->
+                 <div class="card">
+                    <div class="card-head">
+                        <p>Visibility</p>
+                    </div>
+                    <div class="card-item">
+                            <i class="fa-regular fa-eye"></i>
+                            <h2 id="visibility">______ km</h2>
+                    </div>
+                </div> 
+                <!-- wind speed -->
+                 <div class="card">
+                    <div class="card-head">
+                        <p>Wind Speed</p>
+                    </div>
+                    <div class="card-item">
+                           <i class="fa-solid fa-location-arrow"></i>
+                            <h2 id="windspeedval">______m/s</h2>
+                    </div>
+                </div> 
+                <!-- feels like -->
+                 <div class="card">
+                    <div class="card-head">
+                        <p>Feels Like</p>
+                    </div>
+                    <div class="card-item">
+                           <i class="fa-solid fa-temperature-high"></i>
+                            <h2 id="feelsval">______&deg;C</h2>
+                    </div>
+                </div> 
+            </div>
+            <h2>Today At</h2>
+            <div class="hourly-forecast">
+                <div class="card">
+                    <p>9 AM</p>
+                    <img src="https://openweathermap.org/img/wn/04d.png" alt="">
+                    <p>____&deg;C</p>
+                </div>
+                <!-- 10 Am -->
+                <div class="card">
+                    <p>10 AM</p>
+                    <img src="https://openweathermap.org/img/wn/04d.png" alt="">
+                    <p>____&deg;C</p>
+                </div>
+                <!-- 11 Am -->
+                <div class="card">
+                    <p>11 AM</p>
+                    <img src="https://openweathermap.org/img/wn/04d.png" alt="">
+                    <p>____&deg;C</p>
+                </div>
+                <!-- 12 Pm -->
+                <div class="card">
+                    <p>12 PM</p>
+                    <img src="https://openweathermap.org/img/wn/04d.png" alt="">
+                    <p>____&deg;C</p>
+                </div>
+                <!-- 1 Pm -->
+                <div class="card">
+                    <p>1 PM</p>
+                    <img src="https://openweathermap.org/img/wn/04d.png" alt="">
+                    <p>____&deg;C</p>
+                </div>
+                <!-- 2 Pm -->
+                <div class="card">
+                    <p>2 PM</p>
+                    <img src="https://openweathermap.org/img/wn/04d.png" alt="">
+                    <p>____&deg;C</p>
+                </div>
+                <!-- 3 Pm -->
+                <div class="card">
+                    <p>3 PM</p>
+                    <img src="https://openweathermap.org/img/wn/04d.png" alt="">
+                    <p>____&deg;C</p>
+                </div>
+                <!-- 4 Pm -->
+                <div class="card">
+                    <p>4 PM</p>
+                    <img src="https://openweathermap.org/img/wn/04d.png" alt="">
+                    <p>____&deg;C</p>
+                </div>
+            </div>
+     </div>
+     <script  src="https://momentjs.com/downloads/moment.min.js"></script>
+     <script src="script.js"></script>
+</body>
+</html>
