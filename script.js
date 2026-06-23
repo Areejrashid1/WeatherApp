@@ -1,6 +1,6 @@
 let cityInput = document.getElementById('city-Input');
 let searchBtn = document.getElementById('searchBtn');
-let api_key = 'c6ffe1ea1cc4f7a679a71cb613017975';
+let api_key = 'your_key';
 let currentweatherCard = document.querySelector('.weather-left .card');
 let fiveDaysForecastcard = document.querySelector('.day-forecast');
 let aqiCard = document.querySelector('.highlights .card');
